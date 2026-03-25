@@ -1,0 +1,17 @@
+{
+  "id": "openclaw-umibot",
+  "name": "OpenClaw UMI Bot",
+  "description": "UMI Bot channel plugin with message support, cron jobs, and proactive messaging",
+  "channels": ["umibot"],
+  "extensions": ["./dist/index.js"],
+  "skills": ["skills/umibot-channel", "skills/umibot-remind", "skills/umibot-media"],
+  "capabilities": {
+    "proactiveMessaging": true,
+    "cronJobs": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "@mili-wang/openclaw-umibot",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "openclaw-umibot": "./bin/umibot-cli.js",
+    "umibot": "bin/umibot-cli.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "src",
+    "skills",
+    "scripts",
+    "index.ts",
+    "tsconfig.json",
+    "openclaw.plugin.json"
+  ],
+  "openclaw": {
+    "id": "openclaw-umibot",
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "channel": {
+      "id": "umibot",
+      "label": "Umi Bot"
+    }
+  },
+  "scripts": {
+    "build": "tsc || true",
+    "dev": "tsc --watch",
+    "prepack": "npm install --omit=dev",
+    "postinstall": "node scripts/postinstall-link-sdk.js 2>/dev/null || true"
+  },
+  "dependencies": {
+    "mpg123-decoder": "^1.0.3",
+    "silk-wasm": "^3.7.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "openclaw": "*"
+  },
+  "homepage": "https://github.com/mili-wang/openclaw-umibot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mili-wang/openclaw-umibot.git"
+  },
+  "bundleDependencies": [
+    "mpg123-decoder",
+    "silk-wasm",
+    "ws"
+  ]
+}
